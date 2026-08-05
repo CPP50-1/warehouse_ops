@@ -1,0 +1,18 @@
+// =============================================================================
+// WIDGET: Filterable Product Catalog   (Ticket WH-210)
+// =============================================================================
+// Scope: everything you write here should target ONLY your own slot, e.g.
+//   [data-widget="filterable-catalog"] { ... }
+// Do not touch _layout.scss, _base.scss, _variables.scss, or any other
+// scss/widgets/_*.scss file -- that is how 11 people branch off the same base
+// without stepping on each other.
+//
+// Every value you use (color, spacing) must come from _variables.scss.
+// Required: at least one deliberate Flexbox or Grid decision inside your
+// widget, an explicit empty-state style, and a "many rows" state that still
+// looks correct. See tickets/day2/10_filterable_catalog.md for the full brief.
+// =============================================================================
+
+[data-widget="filterable-catalog"] {
+  // Your rules go here.
+}

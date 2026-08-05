@@ -1,0 +1,100 @@
+// =============================================================================
+// THEME TOKENS — Warehouse Ops
+// =============================================================================
+// Non-negotiable rule (checked at end of day): every color, spacing value and
+// font used anywhere in scss/widgets/*.scss must come from a variable defined
+// here. No raw hex codes, no raw px/rem outside this file.
+//
+// End-of-day test: change one value here, recompile, and the whole dashboard
+// re-skins without touching any widget file. If it doesn't, a value escaped.
+// =============================================================================
+
+// --- Palette --------------------------------------------------------------
+// Internal tooling, not a marketing site: quiet neutrals, two functional
+// accents (never decorative), and status colors that carry real meaning.
+
+$color-bg:            #F4F6F8;  // page background
+$color-surface:       #FFFFFF;  // card / widget background
+$color-surface-alt:   #EDF0F3;  // subtle zebra / secondary surface
+$color-border:        #D8DEE4;  // hairline borders
+
+$color-text:          #1F2933;  // primary text (graphite, not pure black)
+$color-text-muted:    #5A6672;  // secondary text
+$color-text-faint:    #8A94A0;  // placeholder / disabled text
+
+$color-primary:       #2E6171;  // steel teal — primary actions, links, focus
+$color-primary-dark:  #204852;
+
+$color-accent:        #B3622C;  // warm rust — the ONE decorative accent, used sparingly
+
+$color-status-ok:      #3F7A5E;  // in-stock / on-time / healthy
+$color-status-warning: #C97A28;  // approaching threshold / due soon
+$color-status-critical:#B3492B;  // below threshold / late / zero stock
+$color-status-idle:    #8A94A0;  // dead stock / no activity
+
+// --- Typography -------------------------------------------------------------
+// Sans for UI copy, monospace for anything that is data (SKUs, quantities,
+// IDs) — a small but deliberate signal that this is an operational tool,
+// not a content site.
+
+$font-ui:   -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+$font-data: "IBM Plex Mono", "SFMono-Regular", Consolas, Menlo, monospace;
+
+$font-size-base:  15px;
+$font-size-sm:    13px;
+$font-size-xs:    11px;
+$font-size-lg:    18px;
+$font-size-xl:    24px;
+
+$line-height-base: 1.5;
+
+// --- Spacing scale -----------------------------------------------------------
+// Use these instead of arbitrary px. Multiples of 4.
+
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-5: 24px;
+$space-6: 32px;
+$space-8: 48px;
+
+// --- Radius / elevation -------------------------------------------------------
+
+$radius-sm: 4px;
+$radius-md: 8px;
+$shadow-card: 0 1px 2px rgba(31, 41, 51, 0.06), 0 1px 1px rgba(31, 41, 51, 0.04);
+
+// --- Breakpoints ---------------------------------------------------------
+// Use with the mixin below, not raw @media queries, so every widget stays
+// consistent. Two breakpoints are required per ticket: tablet stack + mobile
+// collapse.
+
+$bp-tablet: 900px;
+$bp-mobile: 560px;
+
+@mixin bp-tablet {
+  @media (max-width: $bp-tablet) { @content; }
+}
+
+@mixin bp-mobile {
+  @media (max-width: $bp-mobile) { @content; }
+}
+
+// --- Status helper mixin ---------------------------------------------------
+// Widgets that show a status pill/badge should route through this instead of
+// hand-picking colors, so "what does amber mean here" stays consistent
+// across all 11 widgets.
+
+@mixin status-pill($color) {
+  display: inline-block;
+  padding: 2px $space-2;
+  border-radius: $radius-sm;
+  font-family: $font-data;
+  font-size: $font-size-xs;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  background-color: $color;
+}

@@ -1,0 +1,100 @@
+{
+  "as_of_date": "2026-08-03",
+  "_readme": "This is the ONE shared fixture for every Day 2 ticket. Don't invent extra rows or fields for your widget — if the data you need isn't here, flag it as a question for the Product Owner, exactly like on a real ticket. All dates are ISO 8601. 'as_of_date' is the fixed 'today' for every calculation in this dataset (dead stock, late POs, etc.) — use it instead of the real current date so results are reproducible for everyone.",
+
+  "locations": [
+    { "id": "loc-rec",  "code": "REC",  "name": "Receiving Dock",     "zone": "Receiving", "capacity_units": 200 },
+    { "id": "loc-ship", "code": "SHIP", "name": "Shipping Dock",      "zone": "Shipping",  "capacity_units": 150 },
+    { "id": "loc-a1",   "code": "A1",   "name": "Zone A — Rack 1",    "zone": "A",         "capacity_units": 500 },
+    { "id": "loc-a2",   "code": "A2",   "name": "Zone A — Rack 2",    "zone": "A",         "capacity_units": 500 },
+    { "id": "loc-b1",   "code": "B1",   "name": "Zone B — Bulk Bay",  "zone": "B",         "capacity_units": 800 },
+    { "id": "loc-c1",   "code": "C1",   "name": "Zone C — Cold Store","zone": "C",         "capacity_units": 300 }
+  ],
+
+  "suppliers": [
+    { "id": "sup-1", "name": "Nordic Packaging Co.",      "avg_lead_time_days": 5  },
+    { "id": "sup-2", "name": "Belfort Electronics Supply", "avg_lead_time_days": 12 },
+    { "id": "sup-3", "name": "Ardennes Hardware Group",    "avg_lead_time_days": 7  },
+    { "id": "sup-4", "name": "Freshline Cold Chain",       "avg_lead_time_days": 3  },
+    { "id": "sup-5", "name": "OfficePoint Wholesale",      "avg_lead_time_days": 6  }
+  ],
+
+  "products": [
+    { "id": "p-1001", "sku": "SKU-1001", "name": "Cardboard Box 40x40cm",      "category": "Packaging",      "unit": "unit", "unit_price": 0.85,  "reorder_threshold": 100, "supplier_id": "sup-1", "last_movement_date": "2026-08-01" },
+    { "id": "p-1002", "sku": "SKU-1002", "name": "Bubble Wrap Roll 50m",       "category": "Packaging",      "unit": "roll", "unit_price": 14.50, "reorder_threshold": 30,  "supplier_id": "sup-1", "last_movement_date": "2026-07-30" },
+    { "id": "p-1003", "sku": "SKU-1003", "name": "Packing Tape 48mm",          "category": "Packaging",      "unit": "unit", "unit_price": 2.10,  "reorder_threshold": 200, "supplier_id": "sup-1", "last_movement_date": "2026-08-02" },
+    { "id": "p-2001", "sku": "SKU-2001", "name": "USB-C Cable 1m",             "category": "Electronics",     "unit": "unit", "unit_price": 4.90,  "reorder_threshold": 50,  "supplier_id": "sup-2", "last_movement_date": "2026-07-28" },
+    { "id": "p-2002", "sku": "SKU-2002", "name": "Wireless Mouse",             "category": "Electronics",     "unit": "unit", "unit_price": 12.00, "reorder_threshold": 40,  "supplier_id": "sup-2", "last_movement_date": "2026-07-29" },
+    { "id": "p-2003", "sku": "SKU-2003", "name": "Bluetooth Speaker",          "category": "Electronics",     "unit": "unit", "unit_price": 28.00, "reorder_threshold": 20,  "supplier_id": "sup-2", "last_movement_date": "2026-07-15" },
+    { "id": "p-2004", "sku": "SKU-2004", "name": "Laptop Stand",               "category": "Electronics",     "unit": "unit", "unit_price": 19.50, "reorder_threshold": 25,  "supplier_id": "sup-2", "last_movement_date": "2026-07-31" },
+    { "id": "p-3001", "sku": "SKU-3001", "name": "Hex Bolt M8x40",             "category": "Hardware",        "unit": "unit", "unit_price": 0.12,  "reorder_threshold": 500, "supplier_id": "sup-3", "last_movement_date": "2026-08-01" },
+    { "id": "p-3002", "sku": "SKU-3002", "name": "Steel Bracket L-shape",      "category": "Hardware",        "unit": "unit", "unit_price": 1.75,  "reorder_threshold": 150, "supplier_id": "sup-3", "last_movement_date": "2026-07-27" },
+    { "id": "p-3003", "sku": "SKU-3003", "name": "Cordless Drill",             "category": "Hardware",        "unit": "unit", "unit_price": 65.00, "reorder_threshold": 15,  "supplier_id": "sup-3", "last_movement_date": "2026-06-20" },
+    { "id": "p-3004", "sku": "SKU-3004", "name": "Safety Gloves (pair)",       "category": "Hardware",        "unit": "pair", "unit_price": 3.20,  "reorder_threshold": 100, "supplier_id": "sup-3", "last_movement_date": "2026-08-02" },
+    { "id": "p-4001", "sku": "SKU-4001", "name": "Frozen Berry Mix 1kg",       "category": "Perishable",      "unit": "unit", "unit_price": 5.60,  "reorder_threshold": 60,  "supplier_id": "sup-4", "last_movement_date": "2026-08-03" },
+    { "id": "p-4002", "sku": "SKU-4002", "name": "Chilled Orange Juice 1L",    "category": "Perishable",      "unit": "unit", "unit_price": 2.40,  "reorder_threshold": 80,  "supplier_id": "sup-4", "last_movement_date": "2026-08-03" },
+    { "id": "p-5001", "sku": "SKU-5001", "name": "A4 Paper Ream",              "category": "Office Supplies", "unit": "unit", "unit_price": 4.30,  "reorder_threshold": 100, "supplier_id": "sup-5", "last_movement_date": "2026-07-26" },
+    { "id": "p-5002", "sku": "SKU-5002", "name": "Blue Ballpoint Pen (box50)", "category": "Office Supplies", "unit": "box",  "unit_price": 6.80,  "reorder_threshold": 40,  "supplier_id": "sup-5", "last_movement_date": "2026-07-22" },
+    { "id": "p-5003", "sku": "SKU-5003", "name": "Sticky Notes Pack",          "category": "Office Supplies", "unit": "pack", "unit_price": 3.00,  "reorder_threshold": 60,  "supplier_id": "sup-5", "last_movement_date": "2026-04-10" }
+  ],
+
+  "stock_levels": [
+    { "product_id": "p-1001", "location_id": "loc-a1",   "quantity": 340 },
+    { "product_id": "p-1001", "location_id": "loc-b1",   "quantity": 120 },
+    { "product_id": "p-1002", "location_id": "loc-a1",   "quantity": 18  },
+    { "product_id": "p-1003", "location_id": "loc-a1",   "quantity": 260 },
+    { "product_id": "p-1003", "location_id": "loc-rec",  "quantity": 40  },
+    { "product_id": "p-2001", "location_id": "loc-a2",   "quantity": 65  },
+    { "product_id": "p-2002", "location_id": "loc-a2",   "quantity": 22  },
+    { "product_id": "p-2003", "location_id": "loc-a2",   "quantity": 8   },
+    { "product_id": "p-2003", "location_id": "loc-ship", "quantity": 4   },
+    { "product_id": "p-2004", "location_id": "loc-a2",   "quantity": 31  },
+    { "product_id": "p-3001", "location_id": "loc-b1",   "quantity": 4200 },
+    { "product_id": "p-3002", "location_id": "loc-b1",   "quantity": 210 },
+    { "product_id": "p-3003", "location_id": "loc-b1",   "quantity": 0   },
+    { "product_id": "p-3004", "location_id": "loc-b1",   "quantity": 340 },
+    { "product_id": "p-4001", "location_id": "loc-c1",   "quantity": 95  },
+    { "product_id": "p-4002", "location_id": "loc-c1",   "quantity": 140 },
+    { "product_id": "p-5001", "location_id": "loc-a1",   "quantity": 55  },
+    { "product_id": "p-5002", "location_id": "loc-a1",   "quantity": 12  },
+    { "product_id": "p-5003", "location_id": "loc-a1",   "quantity": 210 }
+  ],
+
+  "stock_moves": [
+    { "id": "mv-1",  "date": "2026-08-03", "type": "receipt",  "product_id": "p-4001", "from_location_id": null,      "to_location_id": "loc-c1", "quantity": 40,  "status": "completed" },
+    { "id": "mv-2",  "date": "2026-08-03", "type": "delivery",  "product_id": "p-1001", "from_location_id": "loc-a1",  "to_location_id": null,      "quantity": 60,  "status": "completed" },
+    { "id": "mv-3",  "date": "2026-08-02", "type": "receipt",  "product_id": "p-1003", "from_location_id": null,      "to_location_id": "loc-rec", "quantity": 200, "status": "completed" },
+    { "id": "mv-4",  "date": "2026-08-02", "type": "delivery",  "product_id": "p-3004", "from_location_id": "loc-b1",  "to_location_id": null,      "quantity": 20,  "status": "completed" },
+    { "id": "mv-5",  "date": "2026-08-01", "type": "transfer",  "product_id": "p-1001", "from_location_id": "loc-rec", "to_location_id": "loc-a1",  "quantity": 340, "status": "completed" },
+    { "id": "mv-6",  "date": "2026-08-01", "type": "receipt",  "product_id": "p-3001", "from_location_id": null,      "to_location_id": "loc-b1",  "quantity": 1000,"status": "completed" },
+    { "id": "mv-7",  "date": "2026-07-31", "type": "delivery",  "product_id": "p-2004", "from_location_id": "loc-a2",  "to_location_id": null,      "quantity": 9,   "status": "completed" },
+    { "id": "mv-8",  "date": "2026-07-30", "type": "delivery",  "product_id": "p-1002", "from_location_id": "loc-a1",  "to_location_id": null,      "quantity": 12,  "status": "completed" },
+    { "id": "mv-9",  "date": "2026-07-29", "type": "delivery",  "product_id": "p-2002", "from_location_id": "loc-a2",  "to_location_id": null,      "quantity": 18,  "status": "completed" },
+    { "id": "mv-10", "date": "2026-07-28", "type": "delivery",  "product_id": "p-2001", "from_location_id": "loc-a2",  "to_location_id": null,      "quantity": 35,  "status": "completed" },
+    { "id": "mv-11", "date": "2026-07-27", "type": "transfer",  "product_id": "p-3002", "from_location_id": "loc-rec", "to_location_id": "loc-b1",  "quantity": 210, "status": "completed" },
+    { "id": "mv-12", "date": "2026-07-15", "type": "delivery",  "product_id": "p-2003", "from_location_id": "loc-a2",  "to_location_id": null,      "quantity": 6,   "status": "completed" },
+    { "id": "mv-13", "date": "2026-06-20", "type": "delivery",  "product_id": "p-3003", "from_location_id": "loc-b1",  "to_location_id": null,      "quantity": 5,   "status": "completed" },
+    { "id": "mv-14", "date": "2026-08-05", "type": "receipt",  "product_id": "p-2003", "from_location_id": null,      "to_location_id": "loc-a2",  "quantity": 30,  "status": "expected" },
+    { "id": "mv-15", "date": "2026-08-06", "type": "receipt",  "product_id": "p-3003", "from_location_id": null,      "to_location_id": "loc-b1",  "quantity": 20,  "status": "expected" },
+    { "id": "mv-16", "date": "2026-08-04", "type": "delivery",  "product_id": "p-4002", "from_location_id": "loc-c1",  "to_location_id": null,      "quantity": 50,  "status": "pending" },
+    { "id": "mv-17", "date": "2026-08-04", "type": "delivery",  "product_id": "p-3001", "from_location_id": "loc-b1",  "to_location_id": null,      "quantity": 800, "status": "pending" },
+    { "id": "mv-18", "date": "2026-08-05", "type": "delivery",  "product_id": "p-1003", "from_location_id": "loc-a1",  "to_location_id": null,      "quantity": 150, "status": "pending" }
+  ],
+
+  "purchase_orders": [
+    { "id": "po-1",  "supplier_id": "sup-1", "product_id": "p-1001", "order_date": "2026-07-27", "expected_date": "2026-08-01", "received_date": "2026-08-01", "quantity": 340,  "status": "received" },
+    { "id": "po-2",  "supplier_id": "sup-1", "product_id": "p-1003", "order_date": "2026-07-28", "expected_date": "2026-08-02", "received_date": "2026-08-02", "quantity": 200,  "status": "received" },
+    { "id": "po-3",  "supplier_id": "sup-2", "product_id": "p-2003", "order_date": "2026-07-24", "expected_date": "2026-07-30", "received_date": null,          "quantity": 30,   "status": "late"     },
+    { "id": "po-4",  "supplier_id": "sup-2", "product_id": "p-2004", "order_date": "2026-07-20", "expected_date": "2026-07-28", "received_date": "2026-08-01", "quantity": 25,   "status": "received" },
+    { "id": "po-5",  "supplier_id": "sup-3", "product_id": "p-3001", "order_date": "2026-07-25", "expected_date": "2026-07-31", "received_date": "2026-08-01", "quantity": 1000, "status": "received" },
+    { "id": "po-6",  "supplier_id": "sup-3", "product_id": "p-3003", "order_date": "2026-07-30", "expected_date": "2026-08-06", "received_date": null,          "quantity": 20,   "status": "pending"  },
+    { "id": "po-7",  "supplier_id": "sup-4", "product_id": "p-4001", "order_date": "2026-07-30", "expected_date": "2026-08-03", "received_date": "2026-08-03", "quantity": 40,   "status": "received" },
+    { "id": "po-8",  "supplier_id": "sup-4", "product_id": "p-4002", "order_date": "2026-07-29", "expected_date": "2026-08-02", "received_date": "2026-08-04", "quantity": 60,   "status": "received" },
+    { "id": "po-9",  "supplier_id": "sup-5", "product_id": "p-5001", "order_date": "2026-07-15", "expected_date": "2026-07-22", "received_date": "2026-07-21", "quantity": 60,   "status": "received" },
+    { "id": "po-10", "supplier_id": "sup-5", "product_id": "p-5002", "order_date": "2026-07-14", "expected_date": "2026-07-20", "received_date": "2026-07-19", "quantity": 30,   "status": "received" },
+    { "id": "po-11", "supplier_id": "sup-2", "product_id": "p-2001", "order_date": "2026-07-10", "expected_date": "2026-07-18", "received_date": "2026-07-28", "quantity": 40,   "status": "received" },
+    { "id": "po-12", "supplier_id": "sup-2", "product_id": "p-2002", "order_date": "2026-07-11", "expected_date": "2026-07-19", "received_date": "2026-07-29", "quantity": 25,   "status": "received" },
+    { "id": "po-13", "supplier_id": "sup-3", "product_id": "p-3002", "order_date": "2026-07-08", "expected_date": "2026-07-15", "received_date": "2026-07-27", "quantity": 210,  "status": "received" },
+    { "id": "po-14", "supplier_id": "sup-1", "product_id": "p-1002", "order_date": "2026-07-05", "expected_date": "2026-07-10", "received_date": "2026-07-09", "quantity": 30,   "status": "received" }
+  ]
+}

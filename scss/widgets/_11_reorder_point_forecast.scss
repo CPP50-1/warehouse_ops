@@ -1,0 +1,18 @@
+// =============================================================================
+// WIDGET: Reorder Point Forecast   (Ticket WH-211)
+// =============================================================================
+// Scope: everything you write here should target ONLY your own slot, e.g.
+//   [data-widget="reorder-point-forecast"] { ... }
+// Do not touch _layout.scss, _base.scss, _variables.scss, or any other
+// scss/widgets/_*.scss file -- that is how 11 people branch off the same base
+// without stepping on each other.
+//
+// Every value you use (color, spacing) must come from _variables.scss.
+// Required: at least one deliberate Flexbox or Grid decision inside your
+// widget, an explicit empty-state style, and a "many rows" state that still
+// looks correct. See tickets/day2/11_reorder_point_forecast.md for the full brief.
+// =============================================================================
+
+[data-widget="reorder-point-forecast"] {
+  // Your rules go here.
+}

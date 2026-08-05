@@ -1,0 +1,113 @@
+// =============================================================================
+// LAYOUT — dashboard shell & slot grid
+// =============================================================================
+// This defines the SHAPE every widget slot must fit into. Don't resize or
+// move your own slot's grid position from here — that's a shared file. If
+// your widget genuinely doesn't fit its assigned span, that's a question for
+// the Product Owner, not a silent edit here.
+// =============================================================================
+
+.dashboard-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: $space-3;
+  padding: $space-5 $space-6;
+  background: $color-surface;
+  border-bottom: 1px solid $color-border;
+
+  h1 { margin: 0; }
+
+  .dashboard-header__meta {
+    font-family: $font-data;
+    font-size: $font-size-sm;
+    color: $color-text-muted;
+  }
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: $space-5;
+  padding: $space-6;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @include bp-tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include bp-mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Span modifiers — applied on the .widget-slot element in dashboard.html.
+// Pick the one matching your ticket's assigned span; don't change it without
+// flagging why on your ticket.
+.widget-slot--span-1 { grid-column: span 1; }
+.widget-slot--span-2 { grid-column: span 2; }
+.widget-slot--span-3 { grid-column: 1 / -1; }
+
+@include bp-tablet {
+  .widget-slot--span-2,
+  .widget-slot--span-3 { grid-column: 1 / -1; }
+}
+
+@include bp-mobile {
+  .widget-slot--span-1,
+  .widget-slot--span-2,
+  .widget-slot--span-3 { grid-column: 1 / -1; }
+}
+
+// --- Placeholder appearance -------------------------------------------------
+// Every empty slot looks like this until its ticket is built. Once you build
+// your widget, this placeholder styling gets REPLACED by your own rules in
+// your own scss/widgets/_your_widget.scss file — don't edit this block.
+
+.widget-slot {
+  background: $color-surface;
+  border: 1px dashed $color-border;
+  border-radius: $radius-md;
+  padding: $space-5;
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: $space-2;
+
+  .widget-slot__ticket {
+    font-family: $font-data;
+    font-size: $font-size-xs;
+    color: $color-text-faint;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .widget-slot__label {
+    color: $color-text-muted;
+    font-size: $font-size-sm;
+  }
+}
+
+// Once a widget is implemented, its container should carry BOTH
+// `.widget-slot` (for the grid span) AND a `.widget` class of its own that
+// your widget partial styles — see scss/widgets/_low_stock_alert.scss for
+// the pattern.
+.widget {
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+  box-shadow: $shadow-card;
+  padding: $space-4 $space-5;
+
+  &__title {
+    margin: 0 0 $space-3 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: $space-2;
+  }
+}

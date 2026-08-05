@@ -1,0 +1,82 @@
+// =============================================================================
+// BASE — reset & typography
+// =============================================================================
+// Shared foundation. Don't edit this file for a widget ticket — if you think
+// you need to, that's a sign the change belongs in _variables.scss instead
+// (ask on your ticket if unsure).
+// =============================================================================
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: $color-bg;
+  color: $color-text;
+  font-family: $font-ui;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 $space-2 0;
+  font-weight: 600;
+  color: $color-text;
+}
+
+h1 { font-size: $font-size-xl; }
+h2 { font-size: $font-size-lg; }
+h3 { font-size: $font-size-base; }
+
+p { margin: 0 0 $space-3 0; }
+
+a {
+  color: $color-primary;
+  text-decoration: none;
+  &:hover, &:focus-visible { text-decoration: underline; }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: $font-size-sm;
+}
+
+th, td {
+  text-align: left;
+  padding: $space-2 $space-3;
+  border-bottom: 1px solid $color-border;
+}
+
+th {
+  color: $color-text-muted;
+  font-weight: 600;
+  font-size: $font-size-xs;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+code, .data {
+  font-family: $font-data;
+}
+
+// Visible keyboard focus everywhere — quality floor, not optional.
+:focus-visible {
+  outline: 2px solid $color-primary;
+  outline-offset: 2px;
+}
+
+// Respect reduced-motion preferences by default.
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

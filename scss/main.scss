@@ -1,0 +1,26 @@
+// =============================================================================
+// MAIN — import order matters
+// =============================================================================
+// 1. Tokens first (everything below depends on these variables/mixins)
+// 2. Base reset & typography
+// 3. Layout shell (dashboard grid + placeholder slot styling)
+// 4. Every widget partial, one per ticket — add your import here once your
+//    file exists (they're all already listed since the stubs already exist,
+//    empty until you fill them in).
+// =============================================================================
+
+@import "variables";
+@import "base";
+@import "layout";
+
+@import "widgets/01_low_stock_alert";
+@import "widgets/02_stock_by_location";
+@import "widgets/03_incoming_shipments";
+@import "widgets/04_outgoing_shipments";
+@import "widgets/05_top_10_products";
+@import "widgets/06_dead_stock";
+@import "widgets/07_supplier_reliability";
+@import "widgets/08_location_capacity";
+@import "widgets/09_recent_stock_moves";
+@import "widgets/10_filterable_catalog";
+@import "widgets/11_reorder_point_forecast";

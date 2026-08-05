@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warehouse Ops — Daily Dashboard</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <!-- Day 2 base project. Read README.md before touching anything.
+       Each <div class="widget-slot"> below is ONE ticket. Find your ticket
+       number on GitHub project, then:
+         1. Replace the placeholder markup INSIDE your slot's div only.
+         2. Add your styles to scss/widgets/_your_widget.scss only.
+         3. Leave the data-widget attribute on the outer div, don't rename it.
+       Data for every widget lives in data/inventory.json, read it, don't
+       invent rows. -->
+
+  <header class="dashboard-header">
+    <h1>Warehouse Ops - Daily Dashboard</h1>
+    <span class="dashboard-header__meta">as of 2026-08-03 · Main Distribution Center</span>
+  </header>
+
+  <main class="dashboard-grid">
+
+    <!-- Ticket WH-201 -->
+    <div class="widget-slot widget-slot--span-1" data-widget="low-stock-alert">
+      <span class="widget-slot__ticket">🔧 Ticket WH-201 - Low-Stock Alert</span>
+      <span class="widget-slot__label">Awaiting dev. Suggested layout: card list, one row per product below its reorder threshold.</span>
+    </div>
+
+    <!-- Ticket WH-202 -->
+    <div class="widget-slot widget-slot--span-2" data-widget="stock-by-location">
+      <span class="widget-slot__ticket">🔧 Ticket WH-202 - Stock by Location</span>
+      <span class="widget-slot__label">Awaiting dev. Suggested layout: one bar per location, sized by total quantity.</span>
+    </div>
+
+    <!-- Ticket WH-203 -->
+    <div class="widget-slot widget-slot--span-2" data-widget="incoming-shipments">
+      <span class="widget-slot__ticket">🔧 Ticket WH-203 - Incoming Shipments</span>
+      <span class="widget-slot__label">Awaiting dev. Suggested layout: table, one row per expected/pending receipt.</span>
+    </div>
+
+    <!-- Ticket WH-204 -->
+    <div class="widget-slot widget-slot--span-1" data-widget="outgoing-shipments">
+      <span class="widget-slot__ticket">🔧 Ticket WH-204 - Outgoing Shipments</span>
+      <span class="widget-slot__label">Awaiting dev. Suggested layout: table, one row per pending delivery.</span>
+    </div>
+
+    <!-- Ticket WH-205 -->
+    <div class="widget-slot widget-slot--span-1" data-widget="top-10-products">
+      <span class="widget-slot__ticket">🔧 Ticket WH-205 - Top 10 Products by Quantity</span>
+      <span class="widget-slot__label">Awaiting dev. Suggested layout: ranked table or list, highest quantity on hand first.</span>
+    </div>
+
+    <!-- Ticket WH-206 -->
+    <div class="widget-slot widget-slot--span-1" data-widget="dead-stock">
+      <span class="widget-slot__ticket">🔧 Ticket WH-206 - Dead Stock Report</span>
+      <span class="widget-slot__label">Awaiting dev. Suggested layout: list, products with no movement in 90+ days.</span>
+    </div>
+
+    <!-- Ticket WH-207 -->
+    <div class="widget-slot widget-slot--span-1" data-widget="supplier-reliability">
+      <span class="widget-slot__ticket">🔧 Ticket WH-207 - Supplier Reliability</span>
+      <span class="widget-slot__label">Awaiting dev. Suggested layout: one card per supplier, on-time vs late ratio.</span>
+    </div>
+
+    <!-- Ticket WH-208 -->
+    <div class="widget-slot widget-slot--span-2" data-widget="location-capacity">
+      <span class="widget-slot__ticket">🔧 Ticket WH-208 - Location Capacity</span>
+      <span class="widget-slot__label">Awaiting dev. Suggested layout: one utilization bar per location (quantity vs capacity).</span>
+    </div>
+
+    <!-- Ticket WH-209 -->
+    <div class="widget-slot widget-slot--span-2" data-widget="recent-stock-moves">
+      <span class="widget-slot__ticket">🔧 Ticket WH-209 - Recent Stock Moves Feed</span>
+      <span class="widget-slot__label">Awaiting dev. Suggested layout: reverse-chronological activity feed, last 10 moves.</span>
+    </div>
+
+    <!-- Ticket WH-210 -->
+    <div class="widget-slot widget-slot--span-3" data-widget="filterable-catalog">
+      <span class="widget-slot__ticket">🔧 Ticket WH-210 - Filterable Product Catalog</span>
+      <span class="widget-slot__label">Awaiting dev. Suggested layout: full-width grid of all products with category/zone filter controls (static UI only, wiring comes in the JS module).</span>
+    </div>
+
+    <!-- Ticket WH-211 -->
+    <div class="widget-slot widget-slot--span-1" data-widget="reorder-point-forecast">
+      <span class="widget-slot__ticket">🔧 Ticket WH-211 - Reorder Point Forecast</span>
+      <span class="widget-slot__label">Awaiting dev. Suggested layout: list, products where stock minus pending outgoing dips below threshold.</span>
+    </div>
+
+  </main>
+
+</body>
+</html>

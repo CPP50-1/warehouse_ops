@@ -13,6 +13,90 @@
 // looks correct. See tickets/day2/02_stock_by_location.md for the full brief.
 // =============================================================================
 
+// =============================================================================
+// Widget : Stock par Emplacement (Ticket WH-202)
+// =============================================================================
+
 [data-widget="stock-by-location"] {
-  // Your rules go here.
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: 100px auto; 
+  column-gap: $space-3; 
+  row-gap: $space-2; 
+  height: auto;
+
+  // Merci l'IA !
+  @include bp-tablet {
+    column-gap: $space-1;
+    .label {
+      font-size: $font-size-xs;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      justify-self: center;
+      align-self: start;
+      text-align: right;
+    }
+  }
+
+  // Merci l'IA !
+  @include bp-mobile {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+
+    .label {
+      display: none;
+    }
+  }
+}
+
+.box {
+  background-color: $color-text-muted;
+  border-radius: 4px 4px 0 0;
+  align-self: end;
+  width: 100%;
+
+  // Merci l'IA !
+  @include bp-mobile {
+    align-self: stretch;
+    height: auto !important;
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+
+    &::after {
+      font-size: $font-size-sm;
+      color: $color-text;
+      font-weight: bold;
+      white-space: nowrap;
+      display: block;
+      order: -1;
+    }
+
+    &::before {
+      content: "";
+      display: block;
+      height: 12px;
+      background-color: $color-text-muted;
+      border-radius: 4px;
+      width: var(--progress-width); 
+    }
+    
+    background-color: transparent !important; 
+  }
+}
+
+// Merci l'IA !
+.location1 { height: 1%;    @include bp-mobile { --progress-width: 1%;    &::after { content: "Receiving"; } } }
+.location2 { height: 0.1%;  @include bp-mobile { --progress-width: 0.1%;  &::after { content: "Shipping"; } } } 
+.location3 { height: 18.4%; @include bp-mobile { --progress-width: 18.4%; &::after { content: "A - Rack 1"; } } }
+.location4 { height: 2.6%;  @include bp-mobile { --progress-width: 2.6%;  &::after { content: "A - Rack 2"; } } }
+.location5 { height: 100%;  @include bp-mobile { --progress-width: 100%;  &::after { content: "Bulk Bay"; } } }
+.location6 { height: 4.8%;  @include bp-mobile { --progress-width: 4.8%;  &::after { content: "Cold Store"; } } }
+
+
+.label {
+  font-size: $font-size-sm;
+  color: $color-text;
+  text-align: center;
 }

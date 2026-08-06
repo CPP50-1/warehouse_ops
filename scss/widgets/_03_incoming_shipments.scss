@@ -14,5 +14,62 @@
 // =============================================================================
 
 [data-widget="incoming-shipments"] {
-  // Your rules go here.
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: $space-3;
+
+    .incoming-title {
+        font-size: $font-size-xl;
+        color: $color-accent;
+        padding-bottom: $space-2;
+    }
+
+    thead th {
+        background: $color-primary;
+        font-size: $font-size-base;
+        color: $color-surface;
+    }
+
+    tbody tr:nth-child(even) {
+        background: $color-surface-alt;
+    }
+
+    tbody tr:hover {
+        background: rgba($color-primary, 0.06);
+    }
+
+    tr td {
+        font-size: $font-size-sm;
+    }
+
+    .incoming-empty {
+        color: $color-text-faint;
+        font-size: $font-size-base;
+        padding: $space-5;
+        text-align: center;
+    }
+
+    @include bp-tablet {
+        th,
+        td {
+            padding-left: $space-2;
+            padding-right: $space-2;
+        }
+    }
+
+    @include bp-mobile {
+        .incoming-title {
+            font-size: $font-size-base;
+        }
+        table {
+            min-width: max-content;
+        }
+        thead th {
+            background: $color-primary;
+            font-size: $font-size-sm;
+            color: $color-surface;
+        }
+    }
 }

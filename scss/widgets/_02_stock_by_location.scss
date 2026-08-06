@@ -25,6 +25,7 @@
   row-gap: $space-2; 
   height: auto;
 
+  // Merci l'IA !
   @include bp-tablet {
     column-gap: $space-1;
     .label {
@@ -37,6 +38,7 @@
     }
   }
 
+  // Merci l'IA !
   @include bp-mobile {
     display: flex;
     flex-direction: column;
@@ -54,6 +56,7 @@
   align-self: end;
   width: 100%;
 
+  // Merci l'IA !
   @include bp-mobile {
     align-self: stretch;
     height: auto !important;
@@ -83,6 +86,7 @@
   }
 }
 
+// Merci l'IA !
 .location1 { height: 1%;    @include bp-mobile { --progress-width: 1%;    &::after { content: "Receiving"; } } }
 .location2 { height: 0.1%;  @include bp-mobile { --progress-width: 0.1%;  &::after { content: "Shipping"; } } } 
 .location3 { height: 18.4%; @include bp-mobile { --progress-width: 18.4%; &::after { content: "A - Rack 1"; } } }
@@ -90,11 +94,9 @@
 .location5 { height: 100%;  @include bp-mobile { --progress-width: 100%;  &::after { content: "Bulk Bay"; } } }
 .location6 { height: 4.8%;  @include bp-mobile { --progress-width: 4.8%;  &::after { content: "Cold Store"; } } }
 
+
 .label {
   font-size: $font-size-sm;
   color: $color-text;
   text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }

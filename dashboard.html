@@ -67,9 +67,48 @@
     </div>
 
     <!-- Ticket WH-208 -->
+    <!--
+    Receiving Dock      40/200   20%        - 160
+    Shipping Dock       4/150    2.66%      - 146
+    Zone A — Rack 1     895/500  179%       + 395
+    Zone A — Rack 2     126/500  25.2%      - 374
+    Zone B — Bulk Bay   4870/800 608.75%    + 4070
+    Zone C — Cold Store 235/300  78.3333%   - 65
+    -->
     <div class="widget-slot widget-slot--span-2" data-widget="location-capacity">
       <span class="widget-slot__ticket">🔧 Ticket WH-208 - Location Capacity</span>
-      <span class="widget-slot__label">Awaiting dev. Suggested layout: one utilization bar per location (quantity vs capacity).</span>
+      <div class="status-bar-container">
+        <span class="status-bar-span">
+        Receiving Dock
+        <div class="status-bar"><div class="status-bar-active" id="sb-loc-rec">20%</div></div>
+        160 empty
+      </span>
+      <span class="status-bar-span">
+        Shipping Dock
+        <div class="status-bar"><div class="status-bar-active" id="sb-loc-ship">2.66%</div></div>
+        146 empty
+      </span>
+      <span class="status-bar-span">
+        Zone A — Rack 1
+        <div class="status-bar"><div class="status-bar-active" id="sb-loc-a1">179%</div></div>
+        ⚠️ 395 over capacity ⚠️
+      </span>
+      <span class="status-bar-span">
+        Zone A — Rack 2
+        <div class="status-bar"><div class="status-bar-active" id="sb-loc-a2">25.2%</div></div>
+        374 empty
+      </span>
+      <span class="status-bar-span">
+        Zone B — Bulk Bay
+        <div class="status-bar"><div class="status-bar-active" id="sb-loc-b1">608.75%</div></div>
+        ⚠️ 4070 over capacity ⚠️
+      </span>
+      <span class="status-bar-span">
+        Zone C — Cold Store
+        <div class="status-bar"><div class="status-bar-active" id="sb-loc-c1">78.33%</div></div>
+        65 empty
+      </span>
+      </div>
     </div>
 
     <!-- Ticket WH-209 -->

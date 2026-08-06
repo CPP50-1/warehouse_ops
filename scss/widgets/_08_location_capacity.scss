@@ -14,5 +14,72 @@
 // =============================================================================
 
 [data-widget="location-capacity"] {
-  // Your rules go here.
+  .status-bar-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-5;
+    margin: auto;
+    align-content: center;
+
+    @include bp-tablet {
+    grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include bp-mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .status-bar {
+    width: 150px;
+    background-color: $color-status-idle;
+    border-radius: $radius-sm;
+  }
+  .status-bar-active {
+    height: $space-4;
+    text-align: center;
+    line-height: $space-4;
+    border-radius: $radius-sm;
+    color: $color-bg;
+  }
+  .status-bar-span{
+
+    text-align: center;
+    color: $color-text-muted;
+    font-size: $font-size-sm;
+
+
+  }
+
+  #sb-loc-rec {
+    width: 20%;
+    background-color: $color-status-ok;
+  }
+
+  #sb-loc-ship {
+    width: 3%;
+    background-color: $color-status-ok;
+  }
+
+  #sb-loc-a1 {
+    width: 100%;
+    background-color: $color-status-critical;
+  }
+
+  #sb-loc-a2 {
+    width: 25%;
+    background-color: $color-status-ok;
+  }
+
+  #sb-loc-b1 {
+    width: 100%;
+    background-color: $color-status-critical;
+  }
+
+  #sb-loc-c1 {
+    width: 78%;
+    background-color: $color-status-warning;
+  }
+
+
 }

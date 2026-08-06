@@ -61,98 +61,210 @@
     </div>
 
     <!-- Ticket WH-207
-      Show at a glance who actually delivers on time and who doesn't.
-      One card per supplier.
+          Show at a glance who actually delivers on time and who doesn't.
+          One card per supplier.
     -->
-    <div class="widget-slot widget-slot--span-1" data-widget="supplier-reliability">
-        <div class="supplier-empty">Loading supplier data...</div>
-    </div>
-
-    <template id="supplier-card-template">
-        <article class="supplier-card">
-            <h3 class="supplier-card__header js-name"></h3>
-            <dl class="supplier-card__metrics">
-                <div>
-                    <dt>On-Time</dt>
-                    <dd class="js-on-time"></dd>
-                </div>
-                <div>
-                    <dt>Late</dt>
-                    <dd class="js-late"></dd>
-                </div>
-            </dl>
-
-            <div class="supplier-card__status">
-                <meter class="supplier-card__meter js-meter" 
-                      aria-label="On-time delivery rate" 
-                      min="0" max="100" low="70" high="90" optimum="100">
-                </meter>
-                <output class="supplier-card__percentage js-percentage"></output>
+    
+    <div data-widget="supplier-reliability">
+      <div class="supplier-grid">
+        <article class="supplier-card supplier-card--good">
+          <h3 class="supplier-card__header js-name">Nordic Packaging Co.</h3>
+          <dl class="supplier-card__metrics">
+            <div>
+              <dt>On-Time</dt>
+              <dd class="js-on-time">3</dd>
             </div>
+            <div>
+              <dt>Late</dt>
+              <dd class="js-late">0</dd>
+            </div>
+          </dl>
+    
+          <div class="supplier-card__status">
+            <meter class="supplier-card__meter js-meter" aria-label="On-time delivery rate" min="0" max="100" low="70"
+              high="90" optimum="100" value="100">
+            </meter>
+            <output class="supplier-card__percentage js-percentage">100% On Time</output>
+          </div>
         </article>
-    </template>
-
-    <script type="module">
-        const container = document.querySelector('[data-widget="supplier-reliability"]');
-        const template = document.getElementById('supplier-card-template');
-
-        if (container && template) {
-            try {
-                const response = await fetch('data/inventory.json');
-                if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-                const { as_of_date, suppliers, purchase_orders } = await response.json();
-                const asOfDate = new Date(as_of_date);
-                
-                // Map suppliers efficiently
-                const stats = Object.fromEntries(
-                    suppliers.map(s => [s.id, { name: s.name, onTime: 0, late: 0 }])
-                );
-
-                // Tally orders
-                purchase_orders.forEach(({ supplier_id, expected_date, received_date }) => {
-                    if (!stats[supplier_id]) return;
-                    const expected = new Date(expected_date);
+    
+        <article class="supplier-card supplier-card--danger">
+          <h3 class="supplier-card__header js-name">Belfort Electronics Supply</h3>
+          <dl class="supplier-card__metrics">
+            <div>
+              <dt>On-Time</dt>
+              <dd class="js-on-time">0</dd>
+            </div>
+            <div>
+              <dt>Late</dt>
+              <dd class="js-late">4</dd>
+            </div>
+          </dl>
+    
+          <div class="supplier-card__status">
+            <meter class="supplier-card__meter js-meter" aria-label="On-time delivery rate" min="0" max="100" low="70"
+              high="90" optimum="100" value="0">
+            </meter>
+            <output class="supplier-card__percentage js-percentage">0% On Time</output>
+          </div>
+        </article>
+    
+        <article class="supplier-card supplier-card--danger">
+          <h3 class="supplier-card__header js-name">Ardennes Hardware Group</h3>
+          <dl class="supplier-card__metrics">
+            <div>
+              <dt>On-Time</dt>
+              <dd class="js-on-time">0</dd>
+            </div>
+            <div>
+              <dt>Late</dt>
+              <dd class="js-late">2</dd>
+            </div>
+          </dl>
+    
+          <div class="supplier-card__status">
+            <meter class="supplier-card__meter js-meter" aria-label="On-time delivery rate" min="0" max="100" low="70"
+              high="90" optimum="100" value="0">
+            </meter>
+            <output class="supplier-card__percentage js-percentage">0% On Time</output>
+          </div>
+        </article>
+    
+        <article class="supplier-card supplier-card--danger">
+          <h3 class="supplier-card__header js-name">Freshline Cold Chain</h3>
+          <dl class="supplier-card__metrics">
+            <div>
+              <dt>On-Time</dt>
+              <dd class="js-on-time">1</dd>
+            </div>
+            <div>
+              <dt>Late</dt>
+              <dd class="js-late">1</dd>
+            </div>
+          </dl>
+    
+          <div class="supplier-card__status">
+            <meter class="supplier-card__meter js-meter" aria-label="On-time delivery rate" min="0" max="100" low="70"
+              high="90" optimum="100" value="50">
+            </meter>
+            <output class="supplier-card__percentage js-percentage">50% On Time</output>
+          </div>
+        </article>
+    
+        <article class="supplier-card supplier-card--good">
+          <h3 class="supplier-card__header js-name">OfficePoint Wholesale</h3>
+          <dl class="supplier-card__metrics">
+            <div>
+              <dt>On-Time</dt>
+              <dd class="js-on-time">2</dd>
+            </div>
+            <div>
+              <dt>Late</dt>
+              <dd class="js-late">0</dd>
+            </div>
+          </dl>
+    
+          <div class="supplier-card__status">
+            <meter class="supplier-card__meter js-meter" aria-label="On-time delivery rate" min="0" max="100" low="70"
+              high="90" optimum="100" value="100">
+            </meter>
+            <output class="supplier-card__percentage js-percentage">100% On Time</output>
+          </div>
+        </article>
+      </div>
+    </div>
+    
+    <!-- copy/pasted from this dynamic version: 
+        <div class="widget-slot widget-slot--span-1" data-widget="supplier-reliability">
+            <div class="supplier-empty">Loading supplier data...</div>
+        </div>
+    
+        <template id="supplier-card-template">
+            <article class="supplier-card">
+                <h3 class="supplier-card__header js-name"></h3>
+                <dl class="supplier-card__metrics">
+                    <div>
+                        <dt>On-Time</dt>
+                        <dd class="js-on-time"></dd>
+                    </div>
+                    <div>
+                        <dt>Late</dt>
+                        <dd class="js-late"></dd>
+                    </div>
+                </dl>
+    
+                <div class="supplier-card__status">
+                    <meter class="supplier-card__meter js-meter" 
+                          aria-label="On-time delivery rate" 
+                          min="0" max="100" low="70" high="90" optimum="100">
+                    </meter>
+                    <output class="supplier-card__percentage js-percentage"></output>
+                </div>
+            </article>
+        </template>
+    
+        <script type="module">
+            const container = document.querySelector('[data-widget="supplier-reliability"]');
+            const template = document.getElementById('supplier-card-template');
+    
+            if (container && template) {
+                try {
+                    const response = await fetch('data/inventory.json');
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    
+                    const { as_of_date, suppliers, purchase_orders } = await response.json();
+                    const asOfDate = new Date(as_of_date);
                     
-                    if (received_date) {
-                        new Date(received_date) > expected ? stats[supplier_id].late++ : stats[supplier_id].onTime++;
-                    } else if (expected < asOfDate) {
-                        stats[supplier_id].late++;
-                    }
-                });
-
-                // Build DOM safely using the template
-                const fragment = document.createDocumentFragment();
-
-                Object.values(stats).forEach(s => {
-                    const total = s.onTime + s.late;
-                    const pct = total > 0 ? Math.round((s.onTime / total) * 100) : 0;
-                    const status = pct >= 90 ? 'good' : pct >= 70 ? 'warning' : 'danger';
-
-                    const clone = template.content.cloneNode(true);
-                    const qs = (selector) => clone.querySelector(selector); // Helper for brevity
-
-                    qs('.supplier-card').classList.add(`supplier-card--${status}`);
-                    qs('.js-name').textContent = s.name; // 100% XSS Safe
-                    qs('.js-on-time').textContent = s.onTime;
-                    qs('.js-late').textContent = s.late;
-                    qs('.js-meter').value = pct;
-                    qs('.js-percentage').textContent = `${pct}% On Time`;
-
-                    fragment.appendChild(clone);
-                });
-
-                const gridWrapper = document.createElement('div');
-                gridWrapper.className = 'supplier-grid';
-                gridWrapper.appendChild(fragment);
-                container.replaceChildren(gridWrapper);
-
-            } catch (error) {
-                console.error('Failed to load supplier data:', error);
-                container.innerHTML = `<div class="supplier-empty">Unable to load supplier reliability data.</div>`;
+                    // Map suppliers efficiently
+                    const stats = Object.fromEntries(
+                        suppliers.map(s => [s.id, { name: s.name, onTime: 0, late: 0 }])
+                    );
+    
+                    // Tally orders
+                    purchase_orders.forEach(({ supplier_id, expected_date, received_date }) => {
+                        if (!stats[supplier_id]) return;
+                        const expected = new Date(expected_date);
+                        
+                        if (received_date) {
+                            new Date(received_date) > expected ? stats[supplier_id].late++ : stats[supplier_id].onTime++;
+                        } else if (expected < asOfDate) {
+                            stats[supplier_id].late++;
+                        }
+                    });
+    
+                    // Build DOM safely using the template
+                    const fragment = document.createDocumentFragment();
+    
+                    Object.values(stats).forEach(s => {
+                        const total = s.onTime + s.late;
+                        const pct = total > 0 ? Math.round((s.onTime / total) * 100) : 0;
+                        const status = pct >= 90 ? 'good' : pct >= 70 ? 'warning' : 'danger';
+    
+                        const clone = template.content.cloneNode(true);
+                        const qs = (selector) => clone.querySelector(selector); // Helper for brevity
+    
+                        qs('.supplier-card').classList.add(`supplier-card--${status}`);
+                        qs('.js-name').textContent = s.name; // 100% XSS Safe
+                        qs('.js-on-time').textContent = s.onTime;
+                        qs('.js-late').textContent = s.late;
+                        qs('.js-meter').value = pct;
+                        qs('.js-percentage').textContent = `${pct}% On Time`;
+    
+                        fragment.appendChild(clone);
+                    });
+    
+                    const gridWrapper = document.createElement('div');
+                    gridWrapper.className = 'supplier-grid';
+                    gridWrapper.appendChild(fragment);
+                    container.replaceChildren(gridWrapper);
+    
+                } catch (error) {
+                    console.error('Failed to load supplier data:', error);
+                    container.innerHTML = `<div class="supplier-empty">Unable to load supplier reliability data.</div>`;
+                }
             }
-        }
-    </script>
+        </script>
+        -->
     <!-- End of Ticket WH-207 -->
 
     <!-- Ticket WH-208 -->

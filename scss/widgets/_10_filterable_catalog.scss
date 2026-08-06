@@ -12,7 +12,155 @@
 // widget, an explicit empty-state style, and a "many rows" state that still
 // looks correct. See tickets/day2/10_filterable_catalog.md for the full brief.
 // =============================================================================
-
 [data-widget="filterable-catalog"] {
-  // Your rules go here.
+  .widget {
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    box-shadow: $shadow-card;
+    padding: $space-4 $space-5;
+    width: 100%;
+
+    &__title {
+      margin: 0 0 $space-4 0;
+      font-size: $font-size-lg;
+      font-weight: 600;
+      color: $color-text;
+    }
+  }
+
+.catalog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-4;
+    margin-bottom: $space-4;
+    padding-bottom: $space-4;
+    border-bottom: 1px solid $color-border;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .filter-group {
+    border: none;
+    padding: 0;
+    margin: 0;
+
+    legend {
+      font-size: $font-size-sm;
+      font-weight: 600;
+      color: $color-text-muted;
+      margin-bottom: $space-2;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      width: 100%;
+    }
+
+    &:last-of-type {
+      legend {
+        text-align: right;
+      }
+      .filter-buttons {
+        justify-content: flex-end;
+      }
+    }
+  }
+
+  .filter-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+  }
+
+  .filter-btn {
+    padding: $space-1 $space-3;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+    background: $color-surface;
+    color: $color-text;
+    font-family: $font-ui;
+    font-size: $font-size-sm;
+    cursor: pointer;
+    transition: all 150ms ease;
+
+    &:hover {
+      border-color: $color-primary;
+      color: $color-primary;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $color-primary;
+      outline-offset: 2px;
+    }
+
+    &.is-active {
+      background: $color-primary;
+      border-color: $color-primary;
+      color: #FFFFFF;
+    }
+  }
+
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $space-4;
+
+    @include bp-tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include bp-mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .catalog-card {
+    background: $color-surface-alt;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    padding: $space-3;
+    display: flex;
+    flex-direction: column;
+
+    h3 {
+      margin: 0 0 $space-3 0;
+      font-size: $font-size-base;
+      font-weight: 600;
+      color: $color-text;
+      line-height: 1.3;
+    }
+
+    dl {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: $space-1 $space-2;
+      margin: 0;
+      font-size: $font-size-sm;
+
+      dt {
+        color: $color-text-muted;
+        font-weight: 400;
+      }
+
+      dd {
+        margin: 0;
+        color: $color-text;
+
+        &.data {
+          font-family: $font-data;
+        }
+      }
+    }
+  }
+
+  .catalog-empty {
+    display: none;
+    padding: $space-6;
+    text-align: center;
+    color: $color-text-muted;
+    font-size: $font-size-base;
+    background: $color-surface-alt;
+    border: 1px dashed $color-border;
+    border-radius: $radius-md;
+    margin-top: $space-4;
+  }
 }

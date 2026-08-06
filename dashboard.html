@@ -80,8 +80,168 @@
 
     <!-- Ticket WH-210 -->
     <div class="widget-slot widget-slot--span-3" data-widget="filterable-catalog">
-      <span class="widget-slot__ticket">🔧 Ticket WH-210 - Filterable Product Catalog</span>
-      <span class="widget-slot__label">Awaiting dev. Suggested layout: full-width grid of all products with category/zone filter controls (static UI only, wiring comes in the JS module).</span>
+      <div class="widget">
+        <h2 class="widget__title">Product Catalog</h2>
+
+        <div class="catalog-filters">
+          <fieldset class="filter-group">
+            <legend>Category</legend>
+            <div class="filter-buttons">
+              <button type="button" class="filter-btn is-active">All</button>
+              <button type="button" class="filter-btn">Packaging</button>
+              <button type="button" class="filter-btn">Electronics</button>
+              <button type="button" class="filter-btn">Hardware</button>
+              <button type="button" class="filter-btn">Perishable</button>
+              <button type="button" class="filter-btn">Office Supplies</button>
+            </div>
+          </fieldset>
+
+          <fieldset class="filter-group">
+            <legend>Zone</legend>
+            <div class="filter-buttons">
+              <button type="button" class="filter-btn is-active">All</button>
+              <button type="button" class="filter-btn">A</button>
+              <button type="button" class="filter-btn">B</button>
+              <button type="button" class="filter-btn">C</button>
+              <button type="button" class="filter-btn">Receiving</button>
+              <button type="button" class="filter-btn">Shipping</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="catalog-card">
+            <h3>Cardboard Box 40x40cm</h3>
+            <dl>
+              <dt>SKU</dt><dd class="data">SKU-1001</dd>
+              <dt>Category</dt><dd>Packaging</dd>
+              <dt>Unit Price</dt><dd class="data">$0.85</dd>
+            </dl>
+          </article>
+          <article class="catalog-card">
+            <h3>Bubble Wrap Roll 50m</h3>
+            <dl>
+              <dt>SKU</dt><dd class="data">SKU-1002</dd>
+              <dt>Category</dt><dd>Packaging</dd>
+              <dt>Unit Price</dt><dd class="data">$14.50</dd>
+            </dl>
+          </article>
+          <article class="catalog-card">
+            <h3>Packing Tape 48mm</h3>
+            <dl>
+              <dt>SKU</dt><dd class="data">SKU-1003</dd>
+              <dt>Category</dt><dd>Packaging</dd>
+              <dt>Unit Price</dt><dd class="data">$2.10</dd>
+            </dl>
+          </article>
+          <article class="catalog-card">
+            <h3>USB-C Cable 1m</h3>
+            <dl>
+              <dt>SKU</dt><dd class="data">SKU-2001</dd>
+              <dt>Category</dt><dd>Electronics</dd>
+              <dt>Unit Price</dt><dd class="data">$4.90</dd>
+            </dl>
+          </article>
+          <article class="catalog-card">
+            <h3>Wireless Mouse</h3>
+            <dl>
+              <dt>SKU</dt><dd class="data">SKU-2002</dd>
+              <dt>Category</dt><dd>Electronics</dd>
+              <dt>Unit Price</dt><dd class="data">$12.00</dd>
+            </dl>
+          </article>
+          <article class="catalog-card">
+            <h3>Bluetooth Speaker</h3>
+            <dl>
+              <dt>SKU</dt><dd class="data">SKU-2003</dd>
+              <dt>Category</dt><dd>Electronics</dd>
+              <dt>Unit Price</dt><dd class="data">$28.00</dd>
+            </dl>
+          </article>
+          <article class="catalog-card">
+            <h3>Laptop Stand</h3>
+            <dl>
+              <dt>SKU</dt><dd class="data">SKU-2004</dd>
+              <dt>Category</dt><dd>Electronics</dd>
+              <dt>Unit Price</dt><dd class="data">$19.50</dd>
+            </dl>
+          </article>
+          <article class="catalog-card">
+            <h3>Hex Bolt M8x40</h3>
+            <dl>
+              <dt>SKU</dt><dd class="data">SKU-3001</dd>
+              <dt>Category</dt><dd>Hardware</dd>
+              <dt>Unit Price</dt><dd class="data">$0.12</dd>
+            </dl>
+          </article>
+          <article class="catalog-card">
+            <h3>Steel Bracket L-shape</h3>
+            <dl>
+              <dt>SKU</dt><dd class="data">SKU-3002</dd>
+              <dt>Category</dt><dd>Hardware</dd>
+              <dt>Unit Price</dt><dd class="data">$1.75</dd>
+            </dl>
+          </article>
+          <article class="catalog-card">
+            <h3>Cordless Drill</h3>
+            <dl>
+              <dt>SKU</dt><dd class="data">SKU-3003</dd>
+              <dt>Category</dt><dd>Hardware</dd>
+              <dt>Unit Price</dt><dd class="data">$65.00</dd>
+            </dl>
+          </article>
+          <article class="catalog-card">
+            <h3>Safety Gloves (pair)</h3>
+            <dl>
+              <dt>SKU</dt><dd class="data">SKU-3004</dd>
+              <dt>Category</dt><dd>Hardware</dd>
+              <dt>Unit Price</dt><dd class="data">$3.20</dd>
+            </dl>
+          </article>
+          <article class="catalog-card">
+            <h3>Frozen Berry Mix 1kg</h3>
+            <dl>
+              <dt>SKU</dt><dd class="data">SKU-4001</dd>
+              <dt>Category</dt><dd>Perishable</dd>
+              <dt>Unit Price</dt><dd class="data">$5.60</dd>
+            </dl>
+          </article>
+          <article class="catalog-card">
+            <h3>Chilled Orange Juice 1L</h3>
+            <dl>
+              <dt>SKU</dt><dd class="data">SKU-4002</dd>
+              <dt>Category</dt><dd>Perishable</dd>
+              <dt>Unit Price</dt><dd class="data">$2.40</dd>
+            </dl>
+          </article>
+          <article class="catalog-card">
+            <h3>A4 Paper Ream</h3>
+            <dl>
+              <dt>SKU</dt><dd class="data">SKU-5001</dd>
+              <dt>Category</dt><dd>Office Supplies</dd>
+              <dt>Unit Price</dt><dd class="data">$4.30</dd>
+            </dl>
+          </article>
+          <article class="catalog-card">
+            <h3>Blue Ballpoint Pen (box50)</h3>
+            <dl>
+              <dt>SKU</dt><dd class="data">SKU-5002</dd>
+              <dt>Category</dt><dd>Office Supplies</dd>
+              <dt>Unit Price</dt><dd class="data">$6.80</dd>
+            </dl>
+          </article>
+          <article class="catalog-card">
+            <h3>Sticky Notes Pack</h3>
+            <dl>
+              <dt>SKU</dt><dd class="data">SKU-5003</dd>
+              <dt>Category</dt><dd>Office Supplies</dd>
+              <dt>Unit Price</dt><dd class="data">$3.00</dd>
+            </dl>
+          </article>
+        </div>
+
+        <p class="catalog-empty">No products match the current filters.</p>
+      </div>
     </div>
 
     <!-- Ticket WH-211 -->

@@ -14,5 +14,138 @@
 // =============================================================================
 
 [data-widget="supplier-reliability"] {
-  // Your rules go here.
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  // wrap cards neatly and adapt to screen size in case of many rows.
+  .supplier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $space-4;
+
+    @include bp-tablet {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include bp-mobile {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .supplier-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: $space-6 $space-4;
+    background: $color-surface-alt;
+    border: 1px dashed $color-border;
+    border-radius: $radius-md;
+    text-align: center;
+    color: $color-text-muted;
+    font-family: $font-ui;
+
+    &::before {
+      content: "No supplier data";
+      font-family: $font-data;
+      font-size: $font-size-xs;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: $space-2;
+      color: $color-text-faint;
+    }
+  }
+
+  .supplier-card {
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+    background: $color-surface;
+    border: 1px solid $color-border;
+    border-radius: $radius-md;
+    padding: $space-4;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    // tints based on reliability
+    &--good {
+      background-color: rgba($color-status-ok, 0.05);
+      border-color: rgba($color-status-ok, 0.3);
+    }
+
+    &--warning {
+      background-color: rgba($color-status-warning, 0.05);
+      border-color: rgba($color-status-warning, 0.3);
+    }
+
+    &--danger {
+      background-color: rgba($color-status-critical, 0.05);
+      border-color: rgba($color-status-critical, 0.3);
+    }
+
+    &__header {
+      margin: 0;
+      font-size: $font-size-base;
+      color: $color-text;
+      margin-bottom: auto; 
+    }
+
+    &__metrics {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid $color-border;
+      padding-top: $space-3;
+      margin-bottom: $space-2;
+    }
+
+    &__metric {
+      display: flex;
+      flex-direction: column;
+      gap: $space-1;
+      font-family: $font-data;
+      font-size: $font-size-sm;
+      color: $color-text-muted;
+
+      strong {
+        color: $color-text;
+        font-size: $font-size-lg;
+      }
+    }
+
+    &__status {
+      display: flex;
+      align-items: center;
+      gap: $space-3;
+      min-width: max-content;
+    }
+
+    &__meter {
+      flex: 1;
+      height: $space-2;
+      border-radius: $radius-sm;
+      
+      // WebKit/Blink (Chrome, Safari, Edge)
+      &::-webkit-meter-bar {
+        background: $color-border;
+        border: none;
+        border-radius: $radius-sm;
+      }
+      &::-webkit-meter-optimum-value { background: $color-status-ok; border-radius: $radius-sm; }
+      &::-webkit-meter-suboptimum-value { background: $color-status-warning; border-radius: $radius-sm; }
+      &::-webkit-meter-even-less-good-value { background: $color-status-critical; border-radius: $radius-sm; }
+      
+      // Firefox
+      &::-moz-meter-bar { border-radius: $radius-sm; }
+      &:-moz-meter-optimum::-moz-meter-bar { background: $color-status-ok; }
+      &:-moz-meter-sub-optimum::-moz-meter-bar { background: $color-status-warning; }
+      &:-moz-meter-sub-sub-optimum::-moz-meter-bar { background: $color-status-critical; }
+    }
+
+    &__percentage {
+      font-family: $font-data;
+      font-size: $font-size-xs;
+      font-weight: 600;
+      color: $color-text;
+    }
+  }
 }

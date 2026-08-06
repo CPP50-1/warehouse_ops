@@ -60,11 +60,98 @@
       <span class="widget-slot__label">Awaiting dev. Suggested layout: list, products with no movement in 90+ days.</span>
     </div>
 
-    <!-- Ticket WH-207 -->
-    <div class="widget-slot widget-slot--span-1" data-widget="supplier-reliability">
-      <span class="widget-slot__ticket">🔧 Ticket WH-207 - Supplier Reliability</span>
-      <span class="widget-slot__label">Awaiting dev. Suggested layout: one card per supplier, on-time vs late ratio.</span>
+    <!-- Ticket WH-207
+      Show at a glance who actually delivers on time and who doesn't.
+      One card per supplier.
+    -->
+    <div data-widget="supplier-reliability">
+        <div class="supplier-empty">Loading supplier data...</div>
     </div>
+
+    <template id="supplier-card-template">
+        <div class="supplier-card">
+            <h3 class="supplier-card__header js-name"></h3>
+            
+            <div class="supplier-card__metrics">
+                <div class="supplier-card__metric">On-Time <strong class="js-on-time"></strong></div>
+                <div class="supplier-card__metric">Late <strong class="js-late"></strong></div>
+            </div>
+
+            <div class="supplier-card__status">
+                <meter class="supplier-card__meter js-meter" min="0" max="100" low="70" high="90" optimum="100"></meter>
+                <span class="supplier-card__percentage js-percentage"></span>
+            </div>
+        </div>
+    </template>
+
+    <script type="module">
+        const container = document.querySelector('[data-widget="supplier-reliability"]');
+        
+        if (container) {
+            try {
+                const response = await fetch('data/inventory.json');
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+                const data = await response.json();
+                const asOfDate = new Date(data.as_of_date); 
+                
+                const supplierStats = data.suppliers.reduce((acc, supplier) => {
+                    acc[supplier.id] = { name: supplier.name, onTime: 0, late: 0 };
+                    return acc;
+                }, {});
+
+                data.purchase_orders.forEach(po => {
+                    const stats = supplierStats[po.supplier_id]; 
+                    if (!stats) return;
+
+                    const expected = new Date(po.expected_date);
+
+                    if (po.received_date) {
+                        const received = new Date(po.received_date);
+                        if (received > expected) stats.late++;
+                        else stats.onTime++;
+                    } else if (expected < asOfDate) {
+                        stats.late++;
+                    }
+                });
+
+                const fragment = document.createDocumentFragment();
+                const template = document.getElementById('supplier-card-template');
+
+                Object.values(supplierStats).forEach(stats => {
+                    const total = stats.onTime + stats.late;
+                    const percentage = total > 0 ? Math.round((stats.onTime / total) * 100) : 0;
+                    
+                    let statusModifier = 'danger'; 
+                    if (percentage >= 90) statusModifier = 'good';
+                    else if (percentage >= 70) statusModifier = 'warning';
+
+                    const clone = template.content.cloneNode(true);                    
+                    const card = clone.querySelector('.supplier-card');
+                    card.classList.add(`supplier-card--${statusModifier}`);
+
+                    clone.querySelector('.js-name').textContent = stats.name;
+                    clone.querySelector('.js-on-time').textContent = stats.onTime;
+                    clone.querySelector('.js-late').textContent = stats.late;
+                    clone.querySelector('.js-meter').value = percentage;
+                    clone.querySelector('.js-percentage').textContent = `${percentage}% On Time`;
+
+                    fragment.appendChild(clone);
+                });
+
+                const gridWrapper = document.createElement('div');
+                gridWrapper.className = 'supplier-grid';
+                gridWrapper.appendChild(fragment);
+
+                container.replaceChildren(gridWrapper);
+
+            } catch (error) {
+                console.error('Failed to load supplier data:', error);
+                container.innerHTML = `<div class="supplier-empty">Unable to load supplier reliability data.</div>`;
+            }
+        }
+    </script>
+    <!-- End of Ticket WH-207 -->
 
     <!-- Ticket WH-208 -->
     <div class="widget-slot widget-slot--span-2" data-widget="location-capacity">

@@ -42,14 +42,14 @@
     { "product_id": "p-1001", "location_id": "loc-a1",   "quantity": 340 },
     { "product_id": "p-1001", "location_id": "loc-b1",   "quantity": 120 },
     { "product_id": "p-1002", "location_id": "loc-a1",   "quantity": 18  },
-    { "product_id": "p-1003", "location_id": "loc-a1",   "quantity": 260 },
+    { "product_id": "p-1003", "location_id": "loc-a1",   "quantity": 26  },
     { "product_id": "p-1003", "location_id": "loc-rec",  "quantity": 40  },
     { "product_id": "p-2001", "location_id": "loc-a2",   "quantity": 65  },
     { "product_id": "p-2002", "location_id": "loc-a2",   "quantity": 22  },
     { "product_id": "p-2003", "location_id": "loc-a2",   "quantity": 8   },
     { "product_id": "p-2003", "location_id": "loc-ship", "quantity": 4   },
     { "product_id": "p-2004", "location_id": "loc-a2",   "quantity": 31  },
-    { "product_id": "p-3001", "location_id": "loc-b1",   "quantity": 4200 },
+    { "product_id": "p-3001", "location_id": "loc-b1",   "quantity": 42 },
     { "product_id": "p-3002", "location_id": "loc-b1",   "quantity": 210 },
     { "product_id": "p-3003", "location_id": "loc-b1",   "quantity": 0   },
     { "product_id": "p-3004", "location_id": "loc-b1",   "quantity": 340 },
@@ -57,7 +57,7 @@
     { "product_id": "p-4002", "location_id": "loc-c1",   "quantity": 140 },
     { "product_id": "p-5001", "location_id": "loc-a1",   "quantity": 55  },
     { "product_id": "p-5002", "location_id": "loc-a1",   "quantity": 12  },
-    { "product_id": "p-5003", "location_id": "loc-a1",   "quantity": 210 }
+    { "product_id": "p-5003", "location_id": "loc-a1",   "quantity": 49  }
   ],
 
   "stock_moves": [
@@ -66,7 +66,7 @@
     { "id": "mv-3",  "date": "2026-08-02", "type": "receipt",  "product_id": "p-1003", "from_location_id": null,      "to_location_id": "loc-rec", "quantity": 200, "status": "completed" },
     { "id": "mv-4",  "date": "2026-08-02", "type": "delivery",  "product_id": "p-3004", "from_location_id": "loc-b1",  "to_location_id": null,      "quantity": 20,  "status": "completed" },
     { "id": "mv-5",  "date": "2026-08-01", "type": "transfer",  "product_id": "p-1001", "from_location_id": "loc-rec", "to_location_id": "loc-a1",  "quantity": 340, "status": "completed" },
-    { "id": "mv-6",  "date": "2026-08-01", "type": "receipt",  "product_id": "p-3001", "from_location_id": null,      "to_location_id": "loc-b1",  "quantity": 1000,"status": "completed" },
+    { "id": "mv-6",  "date": "2026-08-01", "type": "receipt",  "product_id": "p-3001", "from_location_id": null,      "to_location_id": "loc-b1",  "quantity": 10,   "status": "completed" },
     { "id": "mv-7",  "date": "2026-07-31", "type": "delivery",  "product_id": "p-2004", "from_location_id": "loc-a2",  "to_location_id": null,      "quantity": 9,   "status": "completed" },
     { "id": "mv-8",  "date": "2026-07-30", "type": "delivery",  "product_id": "p-1002", "from_location_id": "loc-a1",  "to_location_id": null,      "quantity": 12,  "status": "completed" },
     { "id": "mv-9",  "date": "2026-07-29", "type": "delivery",  "product_id": "p-2002", "from_location_id": "loc-a2",  "to_location_id": null,      "quantity": 18,  "status": "completed" },
@@ -77,8 +77,8 @@
     { "id": "mv-14", "date": "2026-08-05", "type": "receipt",  "product_id": "p-2003", "from_location_id": null,      "to_location_id": "loc-a2",  "quantity": 30,  "status": "expected" },
     { "id": "mv-15", "date": "2026-08-06", "type": "receipt",  "product_id": "p-3003", "from_location_id": null,      "to_location_id": "loc-b1",  "quantity": 20,  "status": "expected" },
     { "id": "mv-16", "date": "2026-08-04", "type": "delivery",  "product_id": "p-4002", "from_location_id": "loc-c1",  "to_location_id": null,      "quantity": 50,  "status": "pending" },
-    { "id": "mv-17", "date": "2026-08-04", "type": "delivery",  "product_id": "p-3001", "from_location_id": "loc-b1",  "to_location_id": null,      "quantity": 800, "status": "pending" },
-    { "id": "mv-18", "date": "2026-08-05", "type": "delivery",  "product_id": "p-1003", "from_location_id": "loc-a1",  "to_location_id": null,      "quantity": 150, "status": "pending" }
+    { "id": "mv-17", "date": "2026-08-04", "type": "delivery",  "product_id": "p-3001", "from_location_id": "loc-b1",  "to_location_id": null,      "quantity": 8,  "status": "pending" },
+    { "id": "mv-18", "date": "2026-08-05", "type": "delivery",  "product_id": "p-1003", "from_location_id": "loc-a1",  "to_location_id": null,      "quantity": 15, "status": "pending" }
   ],
 
   "purchase_orders": [

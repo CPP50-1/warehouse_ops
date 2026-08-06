@@ -1,18 +1,44 @@
-// =============================================================================
-// WIDGET: Low-Stock Alert   (Ticket WH-201)
-// =============================================================================
-// Scope: everything you write here should target ONLY your own slot, e.g.
-//   [data-widget="low-stock-alert"] { ... }
-// Do not touch _layout.scss, _base.scss, _variables.scss, or any other
-// scss/widgets/_*.scss file -- that is how 11 people branch off the same base
-// without stepping on each other.
-//
-// Every value you use (color, spacing) must come from _variables.scss.
-// Required: at least one deliberate Flexbox or Grid decision inside your
-// widget, an explicit empty-state style, and a "many rows" state that still
-// looks correct. See tickets/day2/01_low_stock_alert.md for the full brief.
-// =============================================================================
-
 [data-widget="low-stock-alert"] {
-  // Your rules go here.
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: $space-3;
+
+  .low-stock-alert__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $space-2;
+    max-height: $space-8 * 8;
+    overflow-y: auto;
+  }
+
+  .low-stock-alert__item {
+    padding: $space-2 $space-3;
+    background: $color-surface-alt;
+    border-left: $space-1 solid $color-status-warning;
+    border-radius: $radius-sm;
+    font-size: $font-size-sm;
+
+    &--critical {
+      border-left-color: $color-status-critical;
+      color: $color-status-critical;
+      font-weight: 600;
+    }
+  }
+  .low-stock-alert__empty {
+    display: none;
+    color: $color-text-muted;
+    font-size: $font-size-sm;
+  }
+  .low-stock-alert__list:empty ~ .low-stock-alert__empty {
+    display: block;
+  }
+  @include bp-mobile {
+    .low-stock-alert__item {
+      font-size: $font-size-xs;
+    }
+  }
 }

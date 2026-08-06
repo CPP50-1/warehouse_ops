@@ -38,8 +38,35 @@
 
     <!-- Ticket WH-203 -->
     <div class="widget-slot widget-slot--span-2" data-widget="incoming-shipments">
-      <span class="widget-slot__ticket">🔧 Ticket WH-203 - Incoming Shipments</span>
-      <span class="widget-slot__label">Awaiting dev. Suggested layout: table, one row per expected/pending receipt.</span>
+        <h2 class="incoming-title">Incoming Shipments</h2>
+        <div class="incoming-empty" hidden>No incoming shipments expected</div>
+        <table>
+            <thead>
+            <tr>
+                <th scope="col">Product Name</th>
+                <th scope="col">Expected Date</th>
+                <th scope="col">Days Until Arrival</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Destination Location</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+                <td>Bluetooth Speaker</td>
+                <td>2026-08-05</td>
+                <td>2</td>
+                <td>30</td>
+                <td>Zone A — Rack 2</td>
+            </tr>
+            <tr>
+                <td>Cordless Drill</td>
+                <td>2026-08-06</td>
+                <td>3</td>
+                <td>20</td>
+                <td>Zone B — Bulk Bay</td>
+            </tr>
+            </tbody>
+        </table>
     </div>
 
     <!-- Ticket WH-204 -->

@@ -90,25 +90,33 @@
       margin-bottom: auto; 
     }
 
+    // Updated for semantic <dl> structure
     &__metrics {
       display: flex;
       justify-content: space-between;
       border-top: 1px solid $color-border;
       padding-top: $space-3;
-      margin-bottom: $space-2;
-    }
+      margin: 0 0 $space-2 0; // Reset <dl> default margins while keeping your bottom spacing
 
-    &__metric {
-      display: flex;
-      flex-direction: column;
-      gap: $space-1;
-      font-family: $font-data;
-      font-size: $font-size-sm;
-      color: $color-text-muted;
+      // The <div> wrappers inside the <dl>
+      > div {
+        display: flex;
+        flex-direction: column;
+        gap: $space-1;
+      }
 
-      strong {
-        color: $color-text;
+      dt {
+        font-family: $font-data;
+        font-size: $font-size-sm;
+        color: $color-text-muted;
+      }
+
+      dd {
+        font-family: $font-data;
         font-size: $font-size-lg;
+        color: $color-text;
+        font-weight: bold; // Replaces the natural bolding of the old <strong> tag
+        margin: 0; // Crucial: Resets the heavy default browser indentation on <dd>
       }
     }
 

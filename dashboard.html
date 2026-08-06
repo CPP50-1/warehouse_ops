@@ -69,72 +69,75 @@
     </div>
 
     <template id="supplier-card-template">
-        <div class="supplier-card">
+        <article class="supplier-card">
             <h3 class="supplier-card__header js-name"></h3>
-            
-            <div class="supplier-card__metrics">
-                <div class="supplier-card__metric">On-Time <strong class="js-on-time"></strong></div>
-                <div class="supplier-card__metric">Late <strong class="js-late"></strong></div>
-            </div>
+            <dl class="supplier-card__metrics">
+                <div>
+                    <dt>On-Time</dt>
+                    <dd class="js-on-time"></dd>
+                </div>
+                <div>
+                    <dt>Late</dt>
+                    <dd class="js-late"></dd>
+                </div>
+            </dl>
 
             <div class="supplier-card__status">
-                <meter class="supplier-card__meter js-meter" min="0" max="100" low="70" high="90" optimum="100"></meter>
-                <span class="supplier-card__percentage js-percentage"></span>
+                <meter class="supplier-card__meter js-meter" 
+                      aria-label="On-time delivery rate" 
+                      min="0" max="100" low="70" high="90" optimum="100">
+                </meter>
+                <output class="supplier-card__percentage js-percentage"></output>
             </div>
-        </div>
+        </article>
     </template>
 
     <script type="module">
         const container = document.querySelector('[data-widget="supplier-reliability"]');
-        
-        if (container) {
+        const template = document.getElementById('supplier-card-template');
+
+        if (container && template) {
             try {
                 const response = await fetch('data/inventory.json');
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-                const data = await response.json();
-                const asOfDate = new Date(data.as_of_date); 
+                const { as_of_date, suppliers, purchase_orders } = await response.json();
+                const asOfDate = new Date(as_of_date);
                 
-                const supplierStats = data.suppliers.reduce((acc, supplier) => {
-                    acc[supplier.id] = { name: supplier.name, onTime: 0, late: 0 };
-                    return acc;
-                }, {});
+                // Map suppliers efficiently
+                const stats = Object.fromEntries(
+                    suppliers.map(s => [s.id, { name: s.name, onTime: 0, late: 0 }])
+                );
 
-                data.purchase_orders.forEach(po => {
-                    const stats = supplierStats[po.supplier_id]; 
-                    if (!stats) return;
-
-                    const expected = new Date(po.expected_date);
-
-                    if (po.received_date) {
-                        const received = new Date(po.received_date);
-                        if (received > expected) stats.late++;
-                        else stats.onTime++;
+                // Tally orders
+                purchase_orders.forEach(({ supplier_id, expected_date, received_date }) => {
+                    if (!stats[supplier_id]) return;
+                    const expected = new Date(expected_date);
+                    
+                    if (received_date) {
+                        new Date(received_date) > expected ? stats[supplier_id].late++ : stats[supplier_id].onTime++;
                     } else if (expected < asOfDate) {
-                        stats.late++;
+                        stats[supplier_id].late++;
                     }
                 });
 
+                // Build DOM safely using the template
                 const fragment = document.createDocumentFragment();
-                const template = document.getElementById('supplier-card-template');
 
-                Object.values(supplierStats).forEach(stats => {
-                    const total = stats.onTime + stats.late;
-                    const percentage = total > 0 ? Math.round((stats.onTime / total) * 100) : 0;
-                    
-                    let statusModifier = 'danger'; 
-                    if (percentage >= 90) statusModifier = 'good';
-                    else if (percentage >= 70) statusModifier = 'warning';
+                Object.values(stats).forEach(s => {
+                    const total = s.onTime + s.late;
+                    const pct = total > 0 ? Math.round((s.onTime / total) * 100) : 0;
+                    const status = pct >= 90 ? 'good' : pct >= 70 ? 'warning' : 'danger';
 
-                    const clone = template.content.cloneNode(true);                    
-                    const card = clone.querySelector('.supplier-card');
-                    card.classList.add(`supplier-card--${statusModifier}`);
+                    const clone = template.content.cloneNode(true);
+                    const qs = (selector) => clone.querySelector(selector); // Helper for brevity
 
-                    clone.querySelector('.js-name').textContent = stats.name;
-                    clone.querySelector('.js-on-time').textContent = stats.onTime;
-                    clone.querySelector('.js-late').textContent = stats.late;
-                    clone.querySelector('.js-meter').value = percentage;
-                    clone.querySelector('.js-percentage').textContent = `${percentage}% On Time`;
+                    qs('.supplier-card').classList.add(`supplier-card--${status}`);
+                    qs('.js-name').textContent = s.name; // 100% XSS Safe
+                    qs('.js-on-time').textContent = s.onTime;
+                    qs('.js-late').textContent = s.late;
+                    qs('.js-meter').value = pct;
+                    qs('.js-percentage').textContent = `${pct}% On Time`;
 
                     fragment.appendChild(clone);
                 });
@@ -142,7 +145,6 @@
                 const gridWrapper = document.createElement('div');
                 gridWrapper.className = 'supplier-grid';
                 gridWrapper.appendChild(fragment);
-
                 container.replaceChildren(gridWrapper);
 
             } catch (error) {

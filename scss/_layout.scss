@@ -14,15 +14,15 @@
   flex-wrap: wrap;
   gap: $space-3;
   padding: $space-5 $space-6;
-  background: $color-surface;
-  border-bottom: 1px solid $color-border;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
 
   h1 { margin: 0; }
 
   .dashboard-header__meta {
     font-family: $font-data;
     font-size: $font-size-sm;
-    color: $color-text-muted;
+        color: var(--color-text-muted);
   }
 }
 
@@ -67,8 +67,8 @@
 // your own scss/widgets/_your_widget.scss file — don't edit this block.
 
 .widget-slot {
-  background: $color-surface;
-  border: 1px dashed $color-border;
+    background: var(--color-surface);
+    border: 1px dashed var(--color-border);
   border-radius: $radius-md;
   padding: $space-5;
   min-height: 160px;
@@ -81,13 +81,13 @@
   .widget-slot__ticket {
     font-family: $font-data;
     font-size: $font-size-xs;
-    color: $color-text-faint;
+        color: var(--color-text-faint);
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
 
   .widget-slot__label {
-    color: $color-text-muted;
+        color: var(--color-text-muted);
     font-size: $font-size-sm;
   }
 }
@@ -97,8 +97,8 @@
 // your widget partial styles — see scss/widgets/_low_stock_alert.scss for
 // the pattern.
 .widget {
-  background: $color-surface;
-  border: 1px solid $color-border;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
   border-radius: $radius-md;
   box-shadow: $shadow-card;
   padding: $space-4 $space-5;
@@ -110,4 +110,9 @@
     justify-content: space-between;
     gap: $space-2;
   }
+}
+
+#theme-toggle {
+    position: absolute;
+    opacity: 0;
 }

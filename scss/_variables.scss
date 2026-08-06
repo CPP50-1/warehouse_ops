@@ -98,3 +98,47 @@ $bp-mobile: 560px;
   color: #FFFFFF;
   background-color: $color;
 }
+
+// =============================================================================
+// CSS CUSTOM PROPERTIES — emitted so pure CSS can toggle them
+// =============================================================================
+
+:root {
+    // Light theme
+    --color-bg: #{$color-bg};
+    --color-surface: #{$color-surface};
+    --color-surface-alt: #{$color-surface-alt};
+    --color-border: #{$color-border};
+    --color-text: #{$color-text};
+    --color-text-muted: #{$color-text-muted};
+    --color-text-faint: #{$color-text-faint};
+    --color-primary: #{$color-primary};
+    --color-primary-dark: #{$color-primary-dark};
+    --color-accent: #{$color-accent};
+    --color-status-ok: #{$color-status-ok};
+    --color-status-warning: #{$color-status-warning};
+    --color-status-critical: #{$color-status-critical};
+    --color-status-idle: #{$color-status-idle};
+
+    // Typography
+    --font-ui: #{$font-ui};
+    --font-data: #{$font-data};
+    --font-size-base: #{$font-size-base};
+}
+
+body:has(#theme-toggle:checked) {
+    --color-bg: #{$color-text};
+    --color-surface: #{$color-text-faint};
+    --color-surface-alt: #{$color-text-muted};
+    --color-border: #{$color-text};
+    --color-text: #{$color-bg};
+    --color-text-muted: #{$color-surface};
+    --color-text-faint: #{$color-surface-alt};
+    --color-primary: #{$color-primary-dark};
+    --color-primary-dark: #{$color-primary};
+    --color-accent: #{$color-accent};
+    --color-status-ok: #{$color-status-ok};
+    --color-status-warning: #{$color-status-warning};
+    --color-status-critical: #{$color-status-critical};
+    --color-status-idle: #{$color-border};
+}

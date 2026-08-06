@@ -16,8 +16,8 @@ html, body {
 }
 
 body {
-  background: $color-bg;
-  color: $color-text;
+    background: var(--color-bg);
+    color: var(--color-text);
   font-family: $font-ui;
   font-size: $font-size-base;
   line-height: $line-height-base;
@@ -27,7 +27,7 @@ body {
 h1, h2, h3, h4 {
   margin: 0 0 $space-2 0;
   font-weight: 600;
-  color: $color-text;
+    color: var(--color-text);
 }
 
 h1 { font-size: $font-size-xl; }
@@ -37,7 +37,7 @@ h3 { font-size: $font-size-base; }
 p { margin: 0 0 $space-3 0; }
 
 a {
-  color: $color-primary;
+    color: var(--color-primary);
   text-decoration: none;
   &:hover, &:focus-visible { text-decoration: underline; }
 }
@@ -51,11 +51,11 @@ table {
 th, td {
   text-align: left;
   padding: $space-2 $space-3;
-  border-bottom: 1px solid $color-border;
+    border-bottom: 1px solid var(--color-border);
 }
 
 th {
-  color: $color-text-muted;
+    color: var(--color-text-muted);
   font-weight: 600;
   font-size: $font-size-xs;
   text-transform: uppercase;
@@ -68,7 +68,7 @@ code, .data {
 
 // Visible keyboard focus everywhere — quality floor, not optional.
 :focus-visible {
-  outline: 2px solid $color-primary;
+    outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 

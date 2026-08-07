@@ -13,6 +13,59 @@
 // looks correct. See tickets/day2/09_recent_stock_moves.md for the full brief.
 // =============================================================================
 
+
 [data-widget="recent-stock-moves"] {
-  // Your rules go here.
+  $color-header: SeaGreen;
+  $color-even: lightyellow;
+
+  #WH-209 {
+    width: 100%;
+    font-family: $font-ui;
+    font-size: $font-size-xs;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: $space-4;
+    background: $color-bg;
+    .WH-209-item {
+      padding: $space-2;
+      display: grid;
+      grid-template-columns: max-content auto;
+      grid-template-rows: auto max-content;
+      gap: $space-3;
+      background: $color-surface;
+      border: {
+        radius: 8px;
+        color: $color-border;
+      }
+      box-shadow: $shadow-card;
+      .WH-209-id {
+        p {
+          width: max-content;
+          padding: {
+            left: $space-1;
+            right: $space-1;
+          }
+          background-color: $color-accent;
+          color: $color-surface;
+          font-weight: bold;
+        }
+      }
+      .WH-209-name {
+        font-weight: bold;
+        font-size: $font-size-sm;
+      }
+      .WH-209-detail {
+        grid-column: 1 / span 2;
+        display: grid;
+        grid-template-columns: max-content auto;
+        gap: $space-1;
+        .WH-209-label {
+          font-weight: bold;
+        }
+        .WH-209-value {
+
+        }
+      }
+    }
+  }
 }

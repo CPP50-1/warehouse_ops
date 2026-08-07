@@ -17,46 +17,55 @@
 [data-widget="recent-stock-moves"] {
   $color-header: SeaGreen;
   $color-even: lightyellow;
-  #WH_209_wrapper {
+
+  #WH-209 {
+    width: 100%;
+    font-family: $font-ui;
+    font-size: $font-size-xs;
     display: grid;
-    grid-template-columns: 1fr;
-    //gap: $space-3;
-    div {
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: $space-4;
+    background: $color-bg;
+    .WH-209-item {
+      padding: $space-2;
       display: grid;
-      grid-template-columns: 1fr 1fr 1fr 2fr 2fr 2fr 1fr; /*repeat(7, 1fr);*/
-      //gap: $space-3;
-      //justify-content: flex-start;
-      font-family: $font-ui;
-      font-size: $font-size-base;
+      grid-template-columns: max-content auto;
+      grid-template-rows: auto max-content;
+      gap: $space-3;
+      background: $color-surface;
       border: {
-        //width: 0 0 0 1px;
-        left-width: 1px;
-        left-color: $color-text;
-        left-style: solid;
+        radius: 8px;
+        color: $color-border;
       }
-      span {
-        border: {
-          width: 0px 1px 1px 0px;
-          color: $color-text;
-          style: solid;
+      box-shadow: $shadow-card;
+      .WH-209-id {
+        p {
+          width: max-content;
+          padding: {
+            left: $space-1;
+            right: $space-1;
+          }
+          background-color: $color-accent;
+          color: $color-surface;
+          font-weight: bold;
         }
-        padding: $space-1;
+      }
+      .WH-209-name {
+        font-weight: bold;
+        font-size: $font-size-sm;
+      }
+      .WH-209-detail {
+        grid-column: 1 / span 2;
+        display: grid;
+        grid-template-columns: max-content auto;
+        gap: $space-1;
+        .WH-209-label {
+          font-weight: bold;
+        }
+        .WH-209-value {
+
+        }
       }
     }
-    div:nth-child(2n+1) {
-      background-color: $color-even;
-    }
-    div:nth-child(2n) {
-      background-color: $color-surface;
-    }
-    .tableheader {
-      font-weight: bold;
-      text-align: center;
-      background-color: $color-header !important;
-      color: $color-surface;
-      border-top: solid 1px $color-text;
-    }
-    @include bp-mobile();
-    @include bp-tablet();
   }
 }

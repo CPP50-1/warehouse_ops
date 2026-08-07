@@ -14,5 +14,54 @@
 // =============================================================================
 
 [data-widget="outgoing-shipments"] {
-  // Your rules go here.
+  background-color: $color-surface;
+  color: $color-text;
+  font-family: $font_ui;
+  font-size: $font-size-lg;
+  
+  .loading {
+    display: block;
+    text-align: center;
+    justify-self: center;
+    align-self: center;
+  }
+  
+  .error_loading{
+    color: $color-status-critical;
+    justify-self: center;
+    align-self: center;
+  }
+  
+  .outgoing-table{
+    font-family: $font_data;
+    border-radius: 80%;
+    border:1.5px solid $color-border;
+    table-layout: auto;
+    
+    th{
+      text-align: center;
+    }
+  }
+  
+  .outgoing-table-body{
+    color: $color-bg;
+    
+    td{
+      text-align: center;
+      text-wrap-mode: nowrap;
+    }
+  }
+  
+  .outgoing-caption{
+    font-size: $font-size-lg;
+  }
+  
+  .delivery-completed{
+    background-color: $color-status-ok;
+  }
+  
+  .delivery-pending{
+    background-color: $color-status-warning;
+  }
+  
 }

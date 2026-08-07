@@ -50,8 +50,30 @@
 
     <!-- Ticket WH-205 -->
     <div class="widget-slot widget-slot--span-1" data-widget="top-10-products">
-      <span class="widget-slot__ticket">🔧 Ticket WH-205 - Top 10 Products by Quantity</span>
-      <span class="widget-slot__label">Awaiting dev. Suggested layout: ranked table or list, highest quantity on hand first.</span>
+      <h1><span class="slot-title">Top 10 Products by Quantity</span></h1>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" class="number-column">Rank</th>
+            <th scope="col" class="textual-column">Product name</th>
+            <th scope="col" class="textual-column">SKU</th>
+            <th scope="col" class="number-column">Quantity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- In case of quantity tie, use alphabetical ascending order on SKU -->
+          <tr><th scope="row" class="rank">1</th><td class="product-name">Hex Bolt M8x40</td><td class="SKU">SKU-3001</td></td><td class="quantity">4200</td></tr>
+          <tr><th scope="row" class="rank">2</th><td class="product-name">Cardboard Box 40x40cm</td><td class="SKU">SKU-1001</td><td class="quantity">460</td></tr>
+          <tr><th scope="row" class="rank">3</th><td class="product-name">Safety Gloves (pair)</td><td class="SKU">SKU-3004</td><td class="quantity">340</td></tr>
+          <tr><th scope="row" class="rank">4</th><td class="product-name">Packing Tape 48mm</td><td class="SKU">SKU-1003</td><td class="quantity">300</td></tr>
+          <tr><th scope="row" class="rank">5</th><td class="product-name">Steel Bracket L-shape</td><td class="SKU">SKU-3002</td><td class="quantity">210</td></tr>
+          <tr><th scope="row" class="rank">6</th><td class="product-name">Sticky Notes Pack</td><td class="SKU">SKU-5003</td><td class="quantity">210</td></tr>
+          <tr><th scope="row" class="rank">7</th><td class="product-name">Chilled Orange Juice 1L</td><td class="SKU">SKU-4002</td><td class="quantity">140</td></tr>
+          <tr><th scope="row" class="rank">8</th><td class="product-name">Frozen Berry Mix 1kg</td><td class="SKU">SKU-4001</td><td class="quantity">95</td></tr>
+          <tr><th scope="row" class="rank">9</th><td class="product-name">USB-C Cable 1m</td><td class="SKU">SKU-2001</td><td class="quantity">65</td></tr>
+          <tr><th scope="row" class="rank">10</th><td class="product-name">A4 Paper Ream</td><td class="SKU">SKU-5001</td><td class="quantity">55</td></tr>
+        </tbody>
+      </table>
     </div>
 
     <!-- Ticket WH-206 -->

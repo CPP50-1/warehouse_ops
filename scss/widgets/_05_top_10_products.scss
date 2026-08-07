@@ -14,5 +14,43 @@
 // =============================================================================
 
 [data-widget="top-10-products"] {
-  // Your rules go here.
+    // Use Flex for the widget container as there is only 1 column of items (widget-header, table)
+    display: flex;
+    align-items: center;
+    gap: $space-1;
+
+
+    .slot-title {
+        font-size: $font-size-lg;
+    }
+    table {
+        @include bp-tablet {
+            font-size: $font-size-sm;
+        }
+        @include bp-mobile {
+            font-size: $font-size-xs;
+        }
+    }
+    tbody:empty {
+        display: none;
+    }
+
+    td.quantity {
+        max-width: $space-4;
+        text-align: right;
+    }
+    td.product-name {
+        min-width: $space-8;
+    }
+    tr th.rank {
+        text-align: right;
+        min-width: $space-2;
+        max-width: $space-3;
+    }
+    thead th.textual-column {
+        text-align: left;
+    }
+    thead th.number-column {
+        text-align: right;
+    }
 }

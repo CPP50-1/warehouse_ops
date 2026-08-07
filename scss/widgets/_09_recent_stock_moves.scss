@@ -13,6 +13,50 @@
 // looks correct. See tickets/day2/09_recent_stock_moves.md for the full brief.
 // =============================================================================
 
+
 [data-widget="recent-stock-moves"] {
-  // Your rules go here.
+  $color-header: SeaGreen;
+  $color-even: lightyellow;
+  #WH_209_wrapper {
+    display: grid;
+    grid-template-columns: 1fr;
+    //gap: $space-3;
+    div {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 2fr 2fr 2fr 1fr; /*repeat(7, 1fr);*/
+      //gap: $space-3;
+      //justify-content: flex-start;
+      font-family: $font-ui;
+      font-size: $font-size-base;
+      border: {
+        //width: 0 0 0 1px;
+        left-width: 1px;
+        left-color: $color-text;
+        left-style: solid;
+      }
+      span {
+        border: {
+          width: 0px 1px 1px 0px;
+          color: $color-text;
+          style: solid;
+        }
+        padding: $space-1;
+      }
+    }
+    div:nth-child(2n+1) {
+      background-color: $color-even;
+    }
+    div:nth-child(2n) {
+      background-color: $color-surface;
+    }
+    .tableheader {
+      font-weight: bold;
+      text-align: center;
+      background-color: $color-header !important;
+      color: $color-surface;
+      border-top: solid 1px $color-text;
+    }
+    @include bp-mobile();
+    @include bp-tablet();
+  }
 }
